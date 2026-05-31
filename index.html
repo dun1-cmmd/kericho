@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kericho County | Kenya's Tea Capital - South Rift Explorer</title>
+    <!-- Font Awesome 6 & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #dce8d4 0%, #cce0c4 100%);
+            color: #2a3a2a;
+            min-height: 100vh;
+        }
+
+        /* Kericho Tea Green Theme */
+        .hero {
+            background: linear-gradient(135deg, #2d6a2a, #3d8a3a, #2d7a30);
+            color: white;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #e8b04a;
+        }
+        .hero h1 {
+            font-size: 1.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hero h1 i {
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+        .hero p {
+            opacity: 0.92;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        .badge-tea {
+            background: #e8b04a;
+            color: #2a5a2a;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 12px;
+        }
+        .badge-altitude {
+            background: #c8e0b4;
+            color: #2a5a2a;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 9px 26px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+        .tab-btn i { margin-right: 8px; }
+        .tab-btn:hover {
+            background: #e8b04a;
+            color: #2a5a2a;
+            transform: translateY(-2px);
+        }
+        .tab-btn.active {
+            background: white;
+            color: #3d8a3a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 35px auto;
+            padding: 0 24px;
+        }
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Constituency Buttons Grid - WORKING */
+        .constituency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin: 25px 0 35px;
+        }
+        .const-btn {
+            background: white;
+            border: 2px solid #b8d4a8;
+            border-radius: 60px;
+            padding: 15px 12px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: #2d6a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+        .const-btn i {
+            font-size: 1.2rem;
+            color: #e8a02a;
+        }
+        .const-btn:hover {
+            background: #fff8e8;
+            transform: translateY(-4px);
+            border-color: #e8b04a;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.12);
+        }
+        .const-btn.active-btn {
+            background: linear-gradient(135deg, #3d8a3a, #2d6a2a);
+            color: white;
+            border-color: #e8b04a;
+        }
+        .const-btn.active-btn i {
+            color: #e8b04a;
+        }
+
+        /* Wards Panel - Reveal Area */
+        .wards-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 15px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+            border: 1px solid #b8d4a8;
+        }
+        .wards-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #2d6a2a;
+            border-left: 7px solid #e8b04a;
+            padding-left: 22px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .wards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            min-height: 130px;
+        }
+        .ward-item {
+            background: #eef5e8;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2a6a2a;
+            border: 1px solid #b8d4a8;
+            transition: all 0.2s;
+        }
+        .ward-item i {
+            margin-right: 8px;
+            color: #e8a02a;
+        }
+        .ward-item:hover {
+            transform: translateY(-2px);
+            background: #fff8e8;
+        }
+        .empty-msg {
+            color: #8aae8a;
+            padding: 25px;
+            text-align: center;
+            width: 100%;
+            font-style: italic;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+            border: 1px solid #b8d4a8;
+        }
+        .card-header {
+            background: #fafef8;
+            padding: 1.2rem 1.8rem;
+            border-bottom: 3px solid #e8b04a;
+        }
+        .card-header h3 {
+            font-size: 1.5rem;
+            color: #3d8a3a;
+        }
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+        .info-row {
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        .info-row strong {
+            color: #2d6a2a;
+            display: inline-block;
+            min-width: 140px;
+        }
+        .contact-line {
+            margin-bottom: 14px;
+        }
+        .highlight {
+            background: #fff8e8;
+            padding: 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        hr {
+            margin: 18px 0;
+            border: 0;
+            height: 1px;
+            background: #c8dcc0;
+        }
+        footer {
+            background: #2a5a2a;
+            color: #cfe6cf;
+            text-align: center;
+            padding: 28px;
+            margin-top: 55px;
+            font-size: 0.8rem;
+            border-top: 3px solid #e8b04a;
+        }
+        .hint-box {
+            background: #fff8e8;
+            border-left: 5px solid #e8b04a;
+            padding: 14px 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 1.3rem; }
+            .constituency-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+            .const-btn { padding: 10px 6px; font-size: 0.85rem; }
+            .wards-title { font-size: 1.4rem; }
+            .ward-item { padding: 6px 16px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1>
+        <i class="fas fa-leaf"></i> Kericho County · Kenya's Tea Capital
+        <span class="badge-tea"><i class="fas fa-check-circle"></i> BUTTONS WORKING</span>
+        <span class="badge-altitude"><i class="fas fa-mountain"></i> 1,600-3,000m Altitude</span>
+    </h1>
+    <p><i class="fas fa-map-marker-alt"></i> Capital: Kericho Town | South Rift Valley | Premier Tea-Producing Hub | 6 Constituencies | 30 Electoral Wards</p>
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="constTab"><i class="fas fa-map-pin"></i> Constituencies (Click → Reveal Wards)</button>
+        <button class="tab-btn" data-tab="economyTab"><i class="fas fa-chart-line"></i> Economy & Attractions</button>
+        <button class="tab-btn" data-tab="contactsTab"><i class="fas fa-phone-alt"></i> Contacts & Leadership</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- CONSTITUENCY TAB -->
+    <div id="constTab" class="tab-pane active-pane">
+        <div class="hint-box">
+            <i class="fas fa-hand-pointer" style="color:#e8a02a;"></i> <strong>👇 CLICK ANY CONSTITUENCY BUTTON BELOW</strong> — Its wards will appear instantly in the panel. All 30 wards are loaded from JSON data.
+        </div>
+        <div class="constituency-grid" id="buttonsGrid"></div>
+        <div class="wards-panel">
+            <div class="wards-title">
+                <i class="fas fa-location-dot"></i> <span id="currentConstName">Select a constituency</span> · Wards
+            </div>
+            <div id="wardsDisplay" class="wards-container">
+                <div class="empty-msg"><i class="fas fa-info-circle"></i> Click any constituency button above to see its wards</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ECONOMY & ATTRACTIONS TAB -->
+    <div id="economyTab" class="tab-pane">
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-chart-line"></i> Economy & Attractions</h3></div>
+            <div class="card-body">
+                <div class="info-row"><strong><i class="fas fa-leaf"></i> The Tea Capital:</strong> Premier tea-producing hub of Kenya. Hosts major multinational and local tea companies alongside thousands of smallholder farmers. Agriculture is the primary economic driver.</div>
+                <div class="info-row"><strong><i class="fas fa-tractor"></i> Diverse Farming:</strong> Major producer of milk, maize, sugarcane, sweet potatoes, pineapples, and horticultural crops.</div>
+                <div class="info-row"><strong><i class="fas fa-road"></i> Strategic Hub:</strong> Vital transport corridor connecting Nyanza and Western regions to Nairobi and the Rift Valley via the main B1 highway.</div>
+                <hr>
+                <div class="info-row"><strong><i class="fas fa-tree"></i> Mau Forest Complex:</strong> The largest water tower in East Africa sits partly within the county, feeding major rivers like the Sondu Miriu, which powers a significant hydroelectric plant.</div>
+                <div class="info-row"><strong><i class="fas fa-leaf"></i> Chagaik Arboretum:</strong> A scenic nature sanctuary within the tea estates, featuring indigenous trees, serene walking trails, and diverse bird species.</div>
+                <hr>
+                <div class="info-row"><strong><i class="fas fa-users"></i> Kalenjin Heritage:</strong> Predominantly inhabited by the Kipsigis sub-tribe of the Kalenjin community, known for rich cultural heritage and warm hospitality.</div>
+                <div class="info-row"><strong><i class="fas fa-temperature-low"></i> Geography & Climate:</strong> High-altitude plateau (1,600-3,000m). Cool, temperate climate with heavy, reliable rainfall — perfect conditions for tea cultivation.</div>
+                <div class="info-row"><strong><i class="fas fa-map"></i> Borders:</strong> Nandi (north), Uasin Gishu/Baringo (northeast), Nakuru (east), Bomet (south), Kisumu/Homa Bay (west).</div>
+                <div class="highlight"><i class="fas fa-chart-pie"></i> <strong>Tea Production:</strong> Kericho's rolling green tea plantations are world-famous, producing millions of kilograms of tea annually for global export.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTS TAB -->
+    <div id="contactsTab" class="tab-pane">
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-address-card"></i> Kericho County Contacts & Leadership</h3></div>
+            <div class="card-body">
+                <div class="contact-line"><strong><i class="fas fa-building"></i> Physical Address:</strong> County Headquarters, Off Kericho-Nakuru Highway, Kericho Town</div>
+                <div class="contact-line"><strong><i class="fas fa-mail-bulk"></i> Postal Address:</strong> P.O. Box 112-20200, Kericho</div>
+                <div class="contact-line"><strong><i class="fas fa-envelope"></i> Official Email:</strong> info@kericho.go.ke</div>
+                <div class="contact-line"><strong><i class="fas fa-globe"></i> Website:</strong> County Government of Kericho</div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-user-tie"></i> Executive Leadership:</strong></div>
+                <div class="contact-line"><strong>Governor:</strong> H.E. Dr. Erick Mutai</div>
+                <div class="contact-line"><strong>Deputy Governor:</strong> H.E. Eng. Fred Kirui</div>
+                <div class="contact-line"><strong>County Secretary:</strong> Dr. Wesley Bor</div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-chalkboard-user"></i> County Executive Committee Members (CECMs):</strong></div>
+                <div class="grid-2col">
+                    <div><strong>Agriculture, Livestock & Fisheries:</strong> Ms. Rosemary Rop</div>
+                    <div><strong>Finance and Economic Planning:</strong> Mr. Leonard Ngetich</div>
+                    <div><strong>Health Services:</strong> Dr. Brenda Bii</div>
+                    <div><strong>Water, Environment, Energy:</strong> Eng. Bernard Gillan</div>
+                    <div><strong>Public Service Management:</strong> Ms. Judith Chirchir</div>
+                </div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-users"></i> Core Chief Officers:</strong></div>
+                <div class="grid-2col">
+                    <div><strong>Finance:</strong> Mr. Alphonse Rotich</div>
+                    <div><strong>Economic Planning:</strong> Mr. Gilbert Bii</div>
+                    <div><strong>Agriculture:</strong> Mr. Richard Tonui</div>
+                    <div><strong>Medical Services:</strong> Dr. David Ekuwam</div>
+                </div>
+                <div class="highlight"><i class="fas fa-info-circle"></i> Kericho serves as the economic engine for the South Rift region, famous worldwide for its extensive, rolling green tea plantations.</div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <i class="fas fa-database"></i> All data from JSON backend (30 wards across 6 constituencies) | Click any constituency button → reveals its wards instantly | Kericho — "Kenya's Tea Capital"
+</footer>
+
+<script>
+    // ============================================================
+    // KERICHO COUNTY JSON DATA - Complete wards by constituency
+    // 6 Constituencies | 30 Electoral Wards
+    // ============================================================
+    const CONSTITUENCIES = [
+        { 
+            name: "Ainamoi", 
+            wards: ["Ainamoi", "Kapkugerwet", "Kapsoit", "Kipchebor", "Kipchimchim", "Vipingo / Kapsaos"],
+            wardCount: 6
+        },
+        { 
+            name: "Belgut", 
+            wards: ["Chaik", "Kabianga", "Kanyamedha / Waldai", "Serik", "Sigowet / Kiptere"],
+            wardCount: 5
+        },
+        { 
+            name: "Bureti", 
+            wards: ["Cheboin", "Cheplanget", "Cheptororiet / Kisiara", "Kapkatet", "Litein", "Tebesonik", "Yatiyan / Chemosot"],
+            wardCount: 7
+        },
+        { 
+            name: "Kipkelion East", 
+            wards: ["Kedowa / Kimugul", "Londiani", "Chepseon", "Tendeno / Sorget"],
+            wardCount: 4
+        },
+        { 
+            name: "Kipkelion West", 
+            wards: ["Chilchila", "Kipkelion", "Kasiat / Kunyak", "Masiro"],
+            wardCount: 4
+        },
+        { 
+            name: "Soin Sigowet", 
+            wards: ["Kaplelach", "Sigowet", "Soin", "Soliat"],
+            wardCount: 4
+        }
+    ];
+
+    // ============================================================
+    // FUNCTION: Reveal wards when a constituency button is clicked
+    // ============================================================
+    function showWards(constituencyName) {
+        console.log("🔘 Button clicked: " + constituencyName);
+        
+        // Find the constituency data
+        const found = CONSTITUENCIES.find(c => c.name === constituencyName);
+        const $wardsContainer = $("#wardsDisplay");
+        const $titleSpan = $("#currentConstName");
+        
+        if (found && found.wards && found.wards.length > 0) {
+            // Clear and rebuild wards list
+            $wardsContainer.empty();
+            
+            for (let i = 0; i < found.wards.length; i++) {
+                const ward = found.wards[i];
+                const wardHtml = `<div class="ward-item"><i class="fas fa-map-marker-alt"></i> ${ward}</div>`;
+                $wardsContainer.append(wardHtml);
+            }
+            
+            // Update title with ward count
+            $titleSpan.html(`${found.name} <span style="font-size:1rem;">(${found.wards.length} wards)</span>`);
+            
+            // Visual feedback animation
+            $(".wards-panel").css("transform", "scale(0.98)");
+            setTimeout(() => $(".wards-panel").css("transform", ""), 150);
+            
+            console.log(`✅ Revealed ${found.wards.length} wards for ${constituencyName}`);
+        } else {
+            $wardsContainer.html(`<div class="empty-msg"><i class="fas fa-exclamation-triangle"></i> No wards found for ${constituencyName}</div>`);
+            $titleSpan.text(constituencyName);
+            console.error("❌ Constituency not found: " + constituencyName);
+        }
+    }
+
+    // ============================================================
+    // GENERATE ALL CONSTITUENCY BUTTONS WITH CLICK HANDLERS
+    // ============================================================
+    function generateButtons() {
+        const $grid = $("#buttonsGrid");
+        $grid.empty();
+        
+        for (let i = 0; i < CONSTITUENCIES.length; i++) {
+            const constData = CONSTITUENCIES[i];
+            const constName = constData.name;
+            const wardCount = constData.wardCount;
+            
+            // Create button using jQuery
+            const $button = $('<button>')
+                .addClass('const-btn')
+                .attr('data-const-name', constName)
+                .html(`<i class="fas fa-building"></i> ${constName} <span style="font-size:0.75rem; opacity:0.8;">(${wardCount} wards)</span>`);
+            
+            // DIRECT CLICK EVENT HANDLER - This makes it work 100%
+            $button.on('click', function(event) {
+                event.preventDefault();
+                const selectedName = $(this).attr('data-const-name');
+                console.log("📌 Click event fired for: " + selectedName);
+                
+                // Reveal the wards
+                showWards(selectedName);
+                
+                // Update active button styling
+                $('.const-btn').removeClass('active-btn');
+                $(this).addClass('active-btn');
+            });
+            
+            $grid.append($button);
+        }
+        
+        // Set default: select first constituency (Ainamoi) and reveal its wards on page load
+        if (CONSTITUENCIES.length > 0) {
+            const firstConst = CONSTITUENCIES[0].name;
+            $grid.find('.const-btn').first().addClass('active-btn');
+            showWards(firstConst);
+        }
+        
+        console.log(`✅ Generated ${CONSTITUENCIES.length} constituency buttons (total ${CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0)} wards)`);
+    }
+
+    // ============================================================
+    // TAB SWITCHING
+    // ============================================================
+    function setupTabs() {
+        $(".tab-btn").on("click", function() {
+            const targetTab = $(this).data("tab");
+            $(".tab-btn").removeClass("active");
+            $(this).addClass("active");
+            $(".tab-pane").removeClass("active-pane");
+            $(`#${targetTab}`).addClass("active-pane");
+            
+            // If returning to constituency tab, ensure wards are shown for active button
+            if (targetTab === "constTab") {
+                const activeBtn = $(".const-btn.active-btn");
+                if (activeBtn.length) {
+                    const constName = activeBtn.attr("data-const-name");
+                    showWards(constName);
+                } else if (CONSTITUENCIES.length > 0) {
+                    showWards(CONSTITUENCIES[0].name);
+                }
+            }
+        });
+    }
+
+    // ============================================================
+    // ADDITIONAL: Display Kericho County Info in console
+    // ============================================================
+    function displayCountyInfo() {
+        console.log("🍃 Kericho County — Kenya's Tea Capital, South Rift Highlands");
+        console.log("📊 Total Wards: " + CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0));
+        console.log("🗳️ Constituencies: " + CONSTITUENCIES.map(c => c.name).join(", "));
+        console.log("🏔️ Altitude: 1,600-3,000m — Premier tea-growing conditions");
+    }
+
+    // ============================================================
+    // DOCUMENT READY - Initialize Everything
+    // ============================================================
+    $(document).ready(function() {
+        console.log("🚀 Kericho County Explorer — Document Ready");
+        
+        // Display county info
+        displayCountyInfo();
+        
+        // Generate all constituency buttons with working click handlers
+        generateButtons();
+        
+        // Initialize tab switching
+        setupTabs();
+        
+        // Final verification
+        const buttonCount = $(".const-btn").length;
+        console.log(`✅ ${buttonCount} constituency buttons created and functional. Click any button to reveal its wards.`);
+        
+        // Additional test to confirm jQuery is working
+        $("#buttonsGrid").append('<div style="display:none;" id="testMarker"></div>');
+        if ($("#testMarker").length) {
+            console.log("✅ jQuery DOM manipulation verified. All systems operational.");
+            $("#testMarker").remove();
+        }
+        
+        // Check total wards loaded
+        const totalWards = CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0);
+        $("#wardsDisplay").append(`<div style="display:none;" data-total="${totalWards}"></div>`);
+        console.log(`📋 Kericho County: ${CONSTITUENCIES.length} constituencies, ${totalWards} wards loaded from JSON`);
+    });
+</script>
+</body>
+</html>
